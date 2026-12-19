@@ -1,1 +1,478 @@
-file:///C:/Users/nick.fittock/Downloads/index.html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251d">
+  <title>Help Steve Smith Find His Hands</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10251d;
+      --panel: #19372b;
+      --cream: #f7f2df;
+      --muted: #b9c8b7;
+      --lime: #cbf36a;
+      --line: #355546;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top right, #254a32 0, var(--bg) 50%);
+      color: var(--cream);
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+
+    main {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 6px 12px;
+      color: var(--lime);
+      font-size: .8rem;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 20px 0 12px;
+      font-size: clamp(2.6rem, 8vw, 5.4rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    h1 span { color: var(--lime); }
+
+    .intro {
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .notice {
+      margin: 24px 0;
+      border-left: 3px solid var(--lime);
+      padding: 10px 14px;
+      color: var(--muted);
+      background: #ffffff08;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      background: #19372bd9;
+    }
+
+    h2 { margin: 0 0 14px; font-size: 1.2rem; }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    input, select, button {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font: inherit;
+    }
+
+    input, select {
+      color: var(--cream);
+      background: #10251d;
+    }
+
+    input::placeholder { color: #84998a; }
+
+    button, .button-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      border: 0;
+      background: var(--lime);
+      color: #172415;
+      font-weight: 750;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button:hover, .button-link:hover { filter: brightness(1.06); }
+
+    .search-row {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .search-row > div { flex: 1; }
+
+    .search-row .button-link {
+      min-height: 48px;
+      width: auto;
+      padding: 0 16px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .hint {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    .gallery-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 30px 0 12px;
+    }
+
+    .gallery-head h2 { margin: 0; }
+    .gallery-head select { width: auto; min-width: 150px; }
+
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    .photo-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 180px;
+      background: #0c1a14;
+      color: var(--muted);
+    }
+
+    .photo-wrap img {
+      display: block;
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .photo-fallback { padding: 20px; text-align: center; }
+
+    .card-body { padding: 14px; }
+
+    .category {
+      color: var(--lime);
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+    }
+
+    .caption { margin: 6px 0 12px; overflow-wrap: anywhere; }
+
+    .remove {
+      width: auto;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 28px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      #gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 460px) {
+      #gallery { grid-template-columns: 1fr; }
+      .search-row { align-items: stretch; flex-direction: column; }
+      .search-row .button-link { width: 100%; min-height: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Operation: find Steve’s hands</span>
+    <h1>Help Steve Smith<br><span>Find His Hands</span></h1>
+    <p class="intro">
+      We’re bringing the cricket community together for one important mission:
+      help Steve Smith track down his hands. Spot them in a public cricket photo?
+      Add the sighting to the gallery and help the search along.
+    </p>
+
+    <p class="notice">
+      Just for fun: this page doesn’t track anyone or show real-time locations.
+      Add only public photo links you have permission to share; sightings stay
+      saved in this browser.
+    </p>
+
+    <section class="grid" aria-label="Search and add hand sightings">
+      <div class="panel">
+        <h2>Help with the search</h2>
+        <label for="searchTerm">Search public cricket photos</label>
+        <div class="search-row">
+          <div>
+            <input
+              id="searchTerm"
+              value="Steve Smith cricketer hands"
+              autocomplete="off"
+            >
+          </div>
+          <a
+            class="button-link"
+            id="searchLink"
+            href="https://www.google.com/search?tbm=isch&q=Steve%20Smith%20cricketer%20hands"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Search images</a>
+        </div>
+        <p class="hint">
+          Opens an image search in a new tab. Check the source and sharing rights
+          before adding a photo.
+        </p>
+      </div>
+
+      <form class="panel" id="entryForm">
+        <h2>Report a sighting</h2>
+
+        <label for="imageUrl">Public image URL</label>
+        <input
+          id="imageUrl"
+          type="url"
+          placeholder="https://example.com/photo.jpg"
+          required
+        >
+
+        <label for="category">Where did you spot them?</label>
+        <select id="category">
+          <option>Bat grip</option>
+          <option>Glove moment</option>
+          <option>Celebration</option>
+          <option>Other hand business</option>
+        </select>
+
+        <label for="caption">Sighting note (optional)</label>
+        <input
+          id="caption"
+          maxlength="120"
+          placeholder="A short, silly note"
+        >
+
+        <button type="submit" style="margin-top: 14px">
+          Add the sighting
+        </button>
+
+        <p class="hint">
+          Sightings are saved locally in this browser, not uploaded to a server.
+        </p>
+      </form>
+    </section>
+
+    <div class="gallery-head">
+      <h2>Hand sightings</h2>
+      <select id="filter" aria-label="Filter sightings">
+        <option value="all">All sightings</option>
+        <option>Bat grip</option>
+        <option>Glove moment</option>
+        <option>Celebration</option>
+        <option>Other hand business</option>
+      </select>
+    </div>
+
+    <section id="gallery" aria-live="polite"></section>
+
+    <footer>
+      Unofficial fan project. No affiliation with Steve Smith, Cricket Australia,
+      or any team.
+    </footer>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "steve-smith-hand-finder-v1";
+    const gallery = document.getElementById("gallery");
+    const searchTerm = document.getElementById("searchTerm");
+    const searchLink = document.getElementById("searchLink");
+    const filter = document.getElementById("filter");
+    let entries = loadEntries();
+
+    function loadEntries() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function safeImageUrl(raw) {
+      try {
+        const url = new URL(raw);
+        return url.protocol === "https:" || url.protocol === "http:"
+          ? url.href
+          : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function updateSearchLink() {
+      const query = searchTerm.value.trim() || "Steve Smith cricketer hands";
+      searchLink.href =
+        "https://www.google.com/search?tbm=isch&q=" +
+        encodeURIComponent(query);
+    }
+
+    function render() {
+      gallery.replaceChildren();
+
+      const chosen = filter.value;
+      const visible = entries.filter(
+        item => chosen === "all" || item.category === chosen
+      );
+
+      if (!visible.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = entries.length
+          ? "No sightings in this category yet. Try another filter."
+          : "No hands found yet. Search public cricket photos and add the first sighting.";
+        gallery.append(empty);
+        return;
+      }
+
+      visible.forEach(item => {
+        const url = safeImageUrl(item.url);
+        if (!url) return;
+
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const wrap = document.createElement("div");
+        wrap.className = "photo-wrap";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Fan-added cricket photo";
+        img.loading = "lazy";
+        img.referrerPolicy = "no-referrer";
+
+        const fallback = document.createElement("div");
+        fallback.className = "photo-fallback";
+        fallback.hidden = true;
+        fallback.textContent =
+          "Image unavailable. The original link may have changed.";
+
+        img.addEventListener("error", () => {
+          img.hidden = true;
+          fallback.hidden = false;
+        });
+
+        wrap.append(img, fallback);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const label = document.createElement("div");
+        label.className = "category";
+        label.textContent = item.category || "Other hand business";
+
+        const caption = document.createElement("p");
+        caption.className = "caption";
+        caption.textContent =
+          item.caption || "A possible hand sighting. The search continues.";
+
+        const remove = document.createElement("button");
+        remove.className = "remove";
+        remove.type = "button";
+        remove.textContent = "Remove";
+        remove.addEventListener("click", () => {
+          entries = entries.filter(entry => entry.id !== item.id);
+          saveEntries();
+          render();
+        });
+
+        body.append(label, caption, remove);
+        card.append(wrap, body);
+        gallery.append(card);
+      });
+    }
+
+    function saveEntries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch {
+        alert("Could not save in this browser. Check your browser storage settings.");
+      }
+    }
+
+    searchTerm.addEventListener("input", updateSearchLink);
+    filter.addEventListener("change", render);
+
+    document.getElementById("entryForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const url = safeImageUrl(
+        document.getElementById("imageUrl").value.trim()
+      );
+
+      if (!url) {
+        alert("Please enter a valid public image link starting with http:// or https://.");
+        return;
+      }
+
+      entries.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+        url,
+        category: document.getElementById("category").value,
+        caption: document.getElementById("caption").value.trim()
+      });
+
+      saveEntries();
+      event.target.reset();
+      render();
+    });
+
+    updateSearchLink();
+    render();
+  </script>
+</body>
+</html>
+
